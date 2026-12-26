@@ -34,18 +34,39 @@
   }else{
     document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
   }
-  var form=document.getElementById('appointmentForm'),status=document.getElementById('formStatus');
+  var form=document.getElementById('appointmentForm'),status=document.getElementById('formStatus'),jump=document.getElementById('deskJump');
   if(form&&status){
     form.addEventListener('submit',function(ev){
       ev.preventDefault();
       var name=(document.getElementById('patientName').value||'').trim();
       var phone=(document.getElementById('patientPhone').value||'').trim();
       var dept=(document.getElementById('department').value||'').trim();
+      var prefDate=(document.getElementById('preferredDate').value||'').trim()||'Flexible';
+      var notes=(document.getElementById('notes').value||'').trim()||'Submitted via website appointment form.';
       if(!name||!phone||!dept){
         status.textContent='Please fill in Patient Name, Phone Number, and Department.';
         return;
       }
-      status.textContent='Demo confirmation: Thank you, '+name+'. Your appointment request for '+dept+' has been received.';
+      try{
+        var key='medirise_enquiries_v1';
+        var existing=JSON.parse(localStorage.getItem(key)||'null');
+        if(!Array.isArray(existing))existing=[];
+        existing.unshift({
+          id:'ENQ-'+Date.now().toString().slice(-5),
+          name:name,
+          phone:phone,
+          department:dept,
+          preferredDate:prefDate,
+          notes:notes,
+          staffNote:'',
+          status:'New',
+          source:'Live Form Entry',
+          createdAt:new Date().toLocaleString()
+        });
+        localStorage.setItem(key,JSON.stringify(existing));
+      }catch(e){}
+      status.textContent='Demo confirmation: Thank you, '+name+'. Your appointment request for '+dept+' has been logged in the Reception Dashboard.';
+      if(jump)jump.hidden=false;
       form.reset();
     });
   }

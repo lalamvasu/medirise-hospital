@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Reception Desk Portal | Medirise Hospital</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="desk.css">
+</head>
+<body>
+  <section id="loginView" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="assets/logo.png" alt="Medirise Hospital Logo">
+        <div><strong>MEDIRISE</strong><small>RECEPTION PORTAL</small></div>
+      </div>
+      <h1>Staff Dashboard Sign In</h1>
+      <p class="login-sub">Private appointment &amp; enquiry tracker for Medirise Hospital reception staff.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="staffEmail">Staff Email</label>
+          <input id="staffEmail" type="email" value="reception@medirisehospital.demo" required>
+        </div>
+        <div class="field">
+          <label for="staffPass">Password</label>
+          <input id="staffPass" type="password" value="demo-access-2026" required>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">Open Reception Dashboard</button>
+      </form>
+      <p class="login-note">Interactive demo created by <strong>HiveClicks</strong>. Click above to preview the live receptionist dashboard (credentials pre-filled for demo).</p>
+      <p class="login-back"><a href="index.html">&larr; Back to Medirise Hospital Website</a></p>
+    </div>
+  </section>
+
+  <div id="deskApp" class="desk-shell" hidden>
+    <aside class="desk-sidebar">
+      <div class="side-brand">
+        <img src="assets/logo.png" alt="Medirise Hospital Logo">
+        <div><strong>MEDIRISE</strong><small>RECEPTION DESK</small></div>
+      </div>
+      <nav class="side-nav" aria-label="Dashboard Filters">
+        <button class="side-link active" type="button" data-filter="ALL">All Enquiries</button>
+        <button class="side-link" type="button" data-filter="New">New / Uncontacted</button>
+        <button class="side-link" type="button" data-filter="Called">Called / Follow-Up</button>
+        <button class="side-link" type="button" data-filter="Confirmed">Confirmed</button>
+        <button class="side-link" type="button" data-filter="Visited">Visited / Completed</button>
+      </nav>
+      <div class="side-actions">
+        <button id="exportCsvBtn" class="btn btn-outline btn-full" type="button">Export CSV</button>
+        <button id="resetDemoBtn" class="btn btn-ghost btn-full" type="button">Reset Sample Data</button>
+        <a class="btn btn-ghost btn-full" href="index.html">View Public Website</a>
+        <button id="logoutBtn" class="btn btn-ghost btn-full" type="button">Sign Out</button>
+      </div>
+      <p class="side-credit">Demo Reception Portal created by <strong>HiveClicks</strong> for Medirise Hospital.</p>
+    </aside>
+
+    <main class="desk-main">
+      <header class="desk-topbar">
+        <div>
+          <h1>Patient Enquiries &amp; Activity Tracker</h1>
+          <p>Track website appointment requests, call/WhatsApp patients, and update follow-up status.</p>
+        </div>
+        <div class="top-right">
+          <span class="live-pill"><span class="dot"></span> Desk Active</span>
+          <button id="openWalkinBtn" class="btn btn-primary" type="button">+ Add Walk-In / Call</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid" aria-label="Summary Metrics">
+        <div class="kpi-card"><span>Total Enquiries</span><strong id="kpiTotal">0</strong></div>
+        <div class="kpi-card kpi-magenta"><span>New / Pending</span><strong id="kpiNew">0</strong></div>
+        <div class="kpi-card kpi-green"><span>Confirmed</span><strong id="kpiConfirmed">0</strong></div>
+        <div class="kpi-card kpi-slate"><span>Visited / Completed</span><strong id="kpiVisited">0</strong></div>
+      </section>
+
+      <section id="walkinPanel" class="walkin-panel" hidden>
+        <div class="walkin-head">
+          <h2>Log Phone or Walk-In Enquiry</h2>
+          <button id="closeWalkinBtn" class="icon-close" type="button" aria-label="Close">&times;</button>
+        </div>
+        <form id="walkinForm" class="walkin-grid">
+          <input id="wName" type="text" placeholder="Patient Name *" required>
+          <input id="wPhone" type="tel" placeholder="Phone Number *" required>
+          <select id="wDept" required>
+            <option value="">Select Department *</option>
+            <option value="General Medicine &amp; Internal Care">General Medicine &amp; Internal Care</option><option value="Cardiology &amp; Heart Care">Cardiology &amp; Heart Care</option><option value="Orthopedics &amp; Joint Care">Orthopedics &amp; Joint Care</option><option value="Pediatrics &amp; Child Health">Pediatrics &amp; Child Health</option><option value="Gynecology &amp; Women’s Health">Gynecology &amp; Women’s Health</option><option value="24/7 Emergency &amp; Critical Care ICU">24/7 Emergency &amp; Critical Care ICU</option>
+          </select>
+          <input id="wDate" type="date">
+          <input id="wNotes" type="text" placeholder="Short note / symptoms">
+          <button class="btn btn-green" type="submit">Save Entry</button>
+        </form>
+      </section>
+
+      <section class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search by patient name, phone, or notes...">
+        <select id="deptFilter" aria-label="Filter by Department">
+          <option value="">All Departments</option>
+          <option value="General Medicine &amp; Internal Care">General Medicine &amp; Internal Care</option><option value="Cardiology &amp; Heart Care">Cardiology &amp; Heart Care</option><option value="Orthopedics &amp; Joint Care">Orthopedics &amp; Joint Care</option><option value="Pediatrics &amp; Child Health">Pediatrics &amp; Child Health</option><option value="Gynecology &amp; Women’s Health">Gynecology &amp; Women’s Health</option><option value="24/7 Emergency &amp; Critical Care ICU">24/7 Emergency &amp; Critical Care ICU</option>
+        </select>
+        <select id="statusFilter" aria-label="Filter by Status">
+          <option value="ALL">All Statuses</option>
+          <option value="New">New</option>
+          <option value="Called">Called</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Visited">Visited</option>
+          <option value="No Response">No Response</option>
+        </select>
+      </section>
+
+      <section class="table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient &amp; Source</th>
+                <th>Department &amp; Date</th>
+                <th>Patient Message &amp; Staff Note</th>
+                <th>Activity Status</th>
+                <th>Quick Contact</th>
+              </tr>
+            </thead>
+            <tbody id="enquiryRows"></tbody>
+          </table>
+        </div>
+        <p id="emptyState" class="empty-state" hidden>No matching enquiries found. Submit a test form on Contact Us or click “+ Add Walk-In / Call”.</p>
+      </section>
+
+      <p class="desk-tip"><strong>Tip for Demo:</strong> Try submitting a test appointment on the <a href="contact.html">Contact Us page</a> — it will appear at the top of this dashboard immediately!</p>
+    </main>
+  </div>
+
+  <script src="desk.js"></script>
+</body>
+</html>
