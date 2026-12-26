@@ -34,7 +34,7 @@
   }else{
     document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
   }
-  var form=document.getElementById('appointmentForm'),status=document.getElementById('formStatus'),jump=document.getElementById('deskJump');
+  var form=document.getElementById('appointmentForm'),status=document.getElementById('formStatus');
   if(form&&status){
     form.addEventListener('submit',function(ev){
       ev.preventDefault();
@@ -60,13 +60,12 @@
           notes:notes,
           staffNote:'',
           status:'New',
-          source:'Live Form Entry',
-          createdAt:new Date().toLocaleString()
+          source:'Website Form',
+          createdAt:new Date().toLocaleDateString()
         });
         localStorage.setItem(key,JSON.stringify(existing));
       }catch(e){}
-      status.textContent='Demo confirmation: Thank you, '+name+'. Your appointment request for '+dept+' has been logged in the Reception Dashboard.';
-      if(jump)jump.hidden=false;
+      status.textContent='Thank you, '+name+'. Your appointment request for '+dept+' has been submitted. Our reception team will contact you shortly.';
       form.reset();
     });
   }
